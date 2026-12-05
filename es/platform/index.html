@@ -27,11 +27,22 @@ try {
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 } catch (e) {}
 </script>
+<link rel="icon" type="image/png" href="/assets/images/logo-mark.png">
+<meta name="theme-color" content="#0D0B08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svitlo Chain">
+<meta property="og:title" content="Plataforma — Svitlo Chain">
+<meta property="og:description" content="La plataforma Svitlo Chain — un mercado de GPU descentralizado para IA. Clientes para macOS, Linux y Windows ya disponibles.">
+<meta property="og:url" content="https://www.svitlochain.com/es/platform/">
+<meta property="og:image" content="https://www.svitlochain.com/assets/images/hero-cosmic-bg.jpg">
+<meta property="og:locale" content="es">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav glass">
-  <a href="/es/" class="brand"><img class="logo" src="/assets/images/logo.jpg" alt="Svitlo Chain">Svitlo<b>Chain</b></a>
+  <a href="/es/" class="brand"><img class="logo" src="/assets/images/logo-mark.png" alt="" width="34" height="34">Svitlo<b>Chain</b></a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('nav-links').classList.toggle('open');this.setAttribute('aria-expanded', document.getElementById('nav-links').classList.contains('open'))">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
@@ -43,6 +54,7 @@ try {
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onclick="window.__toggleTheme()"><span class="theme-icon-light">☀️</span><span class="theme-icon-dark">🌙</span></button>
   </div>
 </nav>
+<main id="main">
 
 <div class="hero">
   <div class="eyebrow">Plataforma Svitlo Chain</div>
@@ -90,6 +102,7 @@ try {
   </div>
 </div>
 
+</main>
 <footer class="site-footer">
   <span>© 2026 Svitlo Chain.</span>
   <span><a href="/">Home</a> · <a href="/es/wallet/">Wallet</a> · <a href="/es/documentation/">Documentación</a></span>
@@ -115,5 +128,6 @@ window.__toggleTheme = function() {
 };
 try { localStorage.setItem('svitlo-lang', 'es'); } catch (e) {}
 </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

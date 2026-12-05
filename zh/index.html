@@ -35,11 +35,22 @@ try {
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 } catch (e) {}
 </script>
+<link rel="icon" type="image/png" href="/assets/images/logo-mark.png">
+<meta name="theme-color" content="#0D0B08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svitlo Chain">
+<meta property="og:title" content="Svitlo Chain — 去中心化GPU云">
+<meta property="og:description" content="面向AI的去中心化GPU市场 — 出租闲置GPU或提供您自己的硬件，由区块链保护。">
+<meta property="og:url" content="https://www.svitlochain.com/zh/">
+<meta property="og:image" content="https://www.svitlochain.com/assets/images/hero-cosmic-bg.jpg">
+<meta property="og:locale" content="zh">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav glass">
-  <a href="/zh/" class="brand"><img class="logo" src="/assets/images/logo.jpg" alt="Svitlo Chain">Svitlo<b>Chain</b></a>
+  <a href="/zh/" class="brand"><img class="logo" src="/assets/images/logo-mark.png" alt="" width="34" height="34">Svitlo<b>Chain</b></a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('nav-links').classList.toggle('open');this.setAttribute('aria-expanded', document.getElementById('nav-links').classList.contains('open'))">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
@@ -52,21 +63,16 @@ try {
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onclick="window.__toggleTheme()"><span class="theme-icon-light">☀️</span><span class="theme-icon-dark">🌙</span></button>
   </div>
 </nav>
+<main id="main">
 
 <section class="hero hero-cosmic">
-  <div class="hero-spheres" aria-hidden="true">
-    <span class="hero-sphere s1"></span>
-    <span class="hero-sphere s2"></span>
-    <span class="hero-sphere s3"></span>
-    <span class="hero-sphere s4"></span>
-  </div>
   <div class="wrap hero-copy">
     <div class="eyebrow">Layer-1 区块链</div>
     <h1>Svitlo Chain：去中心化GPU云</h1>
     <p class="lede">摆脱大型云厂商对GPU价格的垄断。出租闲置的GPU，或提供您自己的硬件并赚取真实收入 — 由AI驱动，由区块链保护。</p>
     <div class="cta-row">
       <a href="/zh/platform/" class="btn btn-primary">成为供应商</a>
-      <a href="/zh/platform/" class="btn btn-glass glass-sm">开始开发</a>
+      <a href="/zh/#developers" class="btn btn-glass glass-sm">开始开发</a>
     </div>
   </div>
 </section>
@@ -280,10 +286,10 @@ svitlo-node start</div>
     <div class="card"><h3>矿场控制面板</h3><p style="margin-top:8px">从一个界面管理整个矿场。跟踪每个节点的收入、任务状态和正常运行时间。</p></div></div>
 
     <div class="grid grid-2" style="align-items:start">
-      <div class="card" style="background:var(--brown);color:#fff;border:none">
-        <h3 style="color:#fff">为什么选择矿工模式？</h3>
-        <div style="color:rgba(255,255,255,.88);margin-top:8px"><p>挖矿盈利能力并不稳定。Svitlo Chain上的GPU出租提供了稳定、可预测的收入基础 — 尤其是在熊市或网络难度上升时。</p><p>矿工模式支持批量任务队列，因此您的矿场永远不会闲置。当AI需求下降时，只需一个命令即可切回挖矿。正是这种跨市场条件的灵活性，使Svitlo Chain与众不同。</p></div>
-        <a href="#faq" class="btn btn-glass glass-sm" style="margin-top:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)">了解更多关于矿工模式的信息</a>
+      <div class="card card-feature">
+        <h3>为什么选择矿工模式？</h3>
+        <div style="margin-top:8px"><p>挖矿盈利能力并不稳定。Svitlo Chain上的GPU出租提供了稳定、可预测的收入基础 — 尤其是在熊市或网络难度上升时。</p><p>矿工模式支持批量任务队列，因此您的矿场永远不会闲置。当AI需求下降时，只需一个命令即可切回挖矿。正是这种跨市场条件的灵活性，使Svitlo Chain与众不同。</p></div>
+        <a href="#faq" class="btn btn-glass glass-sm" style="margin-top:14px">了解更多关于矿工模式的信息</a>
       </div>
       <div class="card">
         <h3 style="margin-bottom:14px">工作原理</h3>
@@ -544,7 +550,7 @@ svitlo-node start</div>
     <p class="lede center">无论您是想通过闲置算力赚取收益，还是需要实惠、可扩展的AI算力，Svitlo Chain都能提供合适的解决方案。几分钟内即可开始构建您的未来，或将您现有的硬件变现。</p>
     <div class="cta-row" style="justify-content:center">
       <a href="/zh/platform/" class="btn btn-primary">成为供应商</a>
-      <a href="/zh/platform/" class="btn btn-glass glass-sm">开始开发</a>
+      <a href="/zh/#developers" class="btn btn-glass glass-sm">开始开发</a>
     </div>
   </div>
 </section>
@@ -588,6 +594,7 @@ svitlo-node start</div>
   </div>
 </section>
 
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <div>
@@ -622,5 +629,6 @@ window.__toggleTheme = function() {
 try { localStorage.setItem('svitlo-lang', 'zh'); } catch (e) {}
 </script>
 <script src="/assets/auth-modal.js" defer></script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

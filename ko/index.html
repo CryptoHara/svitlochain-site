@@ -35,11 +35,22 @@ try {
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 } catch (e) {}
 </script>
+<link rel="icon" type="image/png" href="/assets/images/logo-mark.png">
+<meta name="theme-color" content="#0D0B08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svitlo Chain">
+<meta property="og:title" content="Svitlo Chain — 탈중앙화 GPU 클라우드">
+<meta property="og:description" content="AI를 위한 탈중앙화 GPU 마켓플레이스 — 유휴 GPU를 대여하거나 자신의 하드웨어를 제공하세요, 블록체인으로 보호됩니다.">
+<meta property="og:url" content="https://www.svitlochain.com/ko/">
+<meta property="og:image" content="https://www.svitlochain.com/assets/images/hero-cosmic-bg.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav glass">
-  <a href="/ko/" class="brand"><img class="logo" src="/assets/images/logo.jpg" alt="Svitlo Chain">Svitlo<b>Chain</b></a>
+  <a href="/ko/" class="brand"><img class="logo" src="/assets/images/logo-mark.png" alt="" width="34" height="34">Svitlo<b>Chain</b></a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('nav-links').classList.toggle('open');this.setAttribute('aria-expanded', document.getElementById('nav-links').classList.contains('open'))">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
@@ -52,21 +63,16 @@ try {
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onclick="window.__toggleTheme()"><span class="theme-icon-light">☀️</span><span class="theme-icon-dark">🌙</span></button>
   </div>
 </nav>
+<main id="main">
 
 <section class="hero hero-cosmic">
-  <div class="hero-spheres" aria-hidden="true">
-    <span class="hero-sphere s1"></span>
-    <span class="hero-sphere s2"></span>
-    <span class="hero-sphere s3"></span>
-    <span class="hero-sphere s4"></span>
-  </div>
   <div class="wrap hero-copy">
     <div class="eyebrow">레이어 1 블록체인</div>
     <h1>Svitlo Chain: 탈중앙화 GPU 클라우드</h1>
     <p class="lede">대형 클라우드의 GPU 가격 독점에서 벗어나세요. 유휴 GPU를 대여하거나, 자신의 하드웨어를 제공하고 실질적인 수입을 얻으세요 — AI가 구동하고 블록체인이 보호합니다.</p>
     <div class="cta-row">
       <a href="/ko/platform/" class="btn btn-primary">공급자 되기</a>
-      <a href="/ko/platform/" class="btn btn-glass glass-sm">개발 시작하기</a>
+      <a href="/ko/#developers" class="btn btn-glass glass-sm">개발 시작하기</a>
     </div>
   </div>
 </section>
@@ -280,10 +286,10 @@ svitlo-node start</div>
     <div class="card"><h3>팜 제어판</h3><p style="margin-top:8px">하나의 인터페이스에서 전체 팜을 관리하세요. 모든 노드에서 수입, 작업 상태, 가동 시간을 추적합니다.</p></div></div>
 
     <div class="grid grid-2" style="align-items:start">
-      <div class="card" style="background:var(--brown);color:#fff;border:none">
-        <h3 style="color:#fff">왜 마이너 모드인가?</h3>
-        <div style="color:rgba(255,255,255,.88);margin-top:8px"><p>채굴 수익성은 불안정합니다. Svitlo Chain의 GPU 대여는 특히 약세장이나 네트워크 난이도가 상승할 때 안정적이고 예측 가능한 수입 기반을 제공합니다.</p><p>마이너 모드는 배치 작업 큐를 지원하므로 팜이 유휴 상태로 남는 일이 없습니다. AI 수요가 감소하면 단일 명령으로 다시 채굴로 전환하세요. 바로 이러한 시장 상황 전반에 걸친 유연성이 Svitlo Chain을 차별화합니다.</p></div>
-        <a href="#faq" class="btn btn-glass glass-sm" style="margin-top:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)">마이너 모드에 대해 더 알아보기</a>
+      <div class="card card-feature">
+        <h3>왜 마이너 모드인가?</h3>
+        <div style="margin-top:8px"><p>채굴 수익성은 불안정합니다. Svitlo Chain의 GPU 대여는 특히 약세장이나 네트워크 난이도가 상승할 때 안정적이고 예측 가능한 수입 기반을 제공합니다.</p><p>마이너 모드는 배치 작업 큐를 지원하므로 팜이 유휴 상태로 남는 일이 없습니다. AI 수요가 감소하면 단일 명령으로 다시 채굴로 전환하세요. 바로 이러한 시장 상황 전반에 걸친 유연성이 Svitlo Chain을 차별화합니다.</p></div>
+        <a href="#faq" class="btn btn-glass glass-sm" style="margin-top:14px">마이너 모드에 대해 더 알아보기</a>
       </div>
       <div class="card">
         <h3 style="margin-bottom:14px">작동 방식</h3>
@@ -544,7 +550,7 @@ svitlo-node start</div>
     <p class="lede center">유휴 컴퓨팅으로 수익을 얻고 싶든, 저렴하고 확장 가능한 AI 파워가 필요하든, Svitlo Chain에는 적합한 솔루션이 있습니다. 몇 분 만에 미래를 구축하거나 기존 하드웨어를 수익화하세요.</p>
     <div class="cta-row" style="justify-content:center">
       <a href="/ko/platform/" class="btn btn-primary">공급자 되기</a>
-      <a href="/ko/platform/" class="btn btn-glass glass-sm">개발 시작하기</a>
+      <a href="/ko/#developers" class="btn btn-glass glass-sm">개발 시작하기</a>
     </div>
   </div>
 </section>
@@ -588,6 +594,7 @@ svitlo-node start</div>
   </div>
 </section>
 
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <div>
@@ -622,5 +629,6 @@ window.__toggleTheme = function() {
 try { localStorage.setItem('svitlo-lang', 'ko'); } catch (e) {}
 </script>
 <script src="/assets/auth-modal.js" defer></script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
