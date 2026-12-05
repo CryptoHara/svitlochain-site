@@ -10,7 +10,8 @@ import { join, relative } from 'path';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const BASE = 'https://www.svitlochain.com';
-const SKIP_DIRS = new Set(['.git', 'app', '_build', 'assets', 'node-client']);
+const ASSET_VER = 'corona1';
+const SKIP_DIRS =new Set(['.git', 'app', '_build', 'assets', 'node-client']);
 
 function htmlFiles(dir) {
   const out = [];
@@ -90,9 +91,15 @@ function patch(html, file) {
     .replace(/<div style="color:rgba\(255,255,255,\.88\);margin-top:8px">/g, '<div style="margin-top:8px">')
     .replace(/ style="margin-top:14px;background:rgba\(255,255,255,\.14\);color:#fff;border:1px solid rgba\(255,255,255,\.3\)"/g, ' style="margin-top:14px"');
 
-  // 7. Shared behaviour script.
+  // 7. Cache-bust the restyled stylesheets (Cloudflare caches CSS for 4h and
+  //    the file names are not hashed). Bump ASSET_VER on the next restyle.
+  for (const css of ['platform.css', 'style.css', 'auth-modal.css']) {
+    html = html.replaceAll(`href="/assets/${css}"`, `href="/assets/${css}?v=${ASSET_VER}"`);
+  }
+
+  // 8. Shared behaviour script.
   if (!html.includes('/assets/site.js')) {
-    html = html.replace('</body>', '<script src="/assets/site.js" defer></script>\n</body>');
+    html = html.replace('</body>', `<script src="/assets/site.js?v=${ASSET_VER}" defer></script>\n</body>`);
   }
   return html;
 }
