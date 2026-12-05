@@ -1,42 +1,36 @@
+/* Brand palette C3 "Corona" (see assets/platform.css). Light first, dark via OS or toggle. */
 :root{
-  --bg:      #F7F1E8;
+  --bg:      #FBF7EF;
   --s1:      #FFFFFF;
-  --s2:      #EDE7DA;
-  --s3:      #E2D8C8;
-  --bd:      rgba(107,66,38,.13);
-  --bd2:     rgba(107,66,38,.24);
-  --acc:     #6B4226;
-  --acc-h:   #7D4D2E;
-  --acc-bg:  rgba(107,66,38,.08);
-  --tx:      #2C1810;
-  --txm:     #7A6455;
-  --txd:     #B8A898;
-  --good:    #2A7A4A;
-  --good-bg: rgba(42,122,74,.10);
-  --serif: Georgia,'Times New Roman',serif;
-  --sans:  system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
-  --mono:  ui-monospace,'Cascadia Code','SF Mono','Menlo',Consolas,monospace;
+  --s2:      #F3ECDF;
+  --s3:      #E9DFCC;
+  --bd:      #E4DAC7;
+  --bd2:     #D2C6AE;
+  --acc:     #0A6A63;
+  --acc-h:   #08524D;
+  --acc-bg:  rgba(10,143,131,.10);
+  --tx:      #1A1208;
+  --txm:     #5C503C;
+  --txd:     #A89A80;
+  --good:    #15803D;
+  --good-bg: rgba(21,128,61,.10);
+  --serif: "Avenir Next","Segoe UI Variable Display","Segoe UI","SF Pro Display",system-ui,-apple-system,"Helvetica Neue","Noto Sans",Roboto,Arial,sans-serif;
+  --sans:  var(--serif);
+  --mono:  ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#1A0E08;--s1:#241609;--s2:#32221A;--s3:#3E2C22;
-  --bd:rgba(255,210,170,.10);--bd2:rgba(255,210,170,.20);
-  --acc:#C88B52;--acc-h:#D49860;--acc-bg:rgba(200,139,82,.10);
-  --tx:#F5E5D0;--txm:#B89070;--txd:#6A4A38;
-  --good:#5DAA7A;--good-bg:rgba(93,170,122,.10);
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D0B08;--s1:#151210;--s2:#1D1915;--s3:#27221C;
+  --bd:#2A251E;--bd2:#3B342A;
+  --acc:#34E3D3;--acc-h:#7DEFE4;--acc-bg:rgba(52,227,211,.12);
+  --tx:#F7F1E6;--txm:#ABA293;--txd:#6E6658;
+  --good:#4ADE80;--good-bg:rgba(74,222,128,.12);
 }}
 :root[data-theme="dark"]{
-  --bg:#1A0E08;--s1:#241609;--s2:#32221A;--s3:#3E2C22;
-  --bd:rgba(255,210,170,.10);--bd2:rgba(255,210,170,.20);
-  --acc:#C88B52;--acc-h:#D49860;--acc-bg:rgba(200,139,82,.10);
-  --tx:#F5E5D0;--txm:#B89070;--txd:#6A4A38;
-  --good:#5DAA7A;--good-bg:rgba(93,170,122,.10);
-}
-:root[data-theme="light"]{
-  --bg:#F7F1E8;--s1:#FFFFFF;--s2:#EDE7DA;--s3:#E2D8C8;
-  --bd:rgba(107,66,38,.13);--bd2:rgba(107,66,38,.24);
-  --acc:#6B4226;--acc-h:#7D4D2E;--acc-bg:rgba(107,66,38,.08);
-  --tx:#2C1810;--txm:#7A6455;--txd:#B8A898;
-  --good:#2A7A4A;--good-bg:rgba(42,122,74,.10);
+  --bg:#0D0B08;--s1:#151210;--s2:#1D1915;--s3:#27221C;
+  --bd:#2A251E;--bd2:#3B342A;
+  --acc:#34E3D3;--acc-h:#7DEFE4;--acc-bg:rgba(52,227,211,.12);
+  --tx:#F7F1E6;--txm:#ABA293;--txd:#6E6658;
+  --good:#4ADE80;--good-bg:rgba(74,222,128,.12);
 }
 
 *,*::before,*::after{box-sizing:border-box;}
@@ -220,3 +214,7 @@ footer.site-footer a{color:var(--acc);}
 .btn-outline{background:transparent;color:var(--acc);border-color:var(--bd2);}
 .btn-outline:hover{background:var(--acc-bg);}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1040px;margin:0 auto;padding:0 24px 64px;}
+
+/* skip link (added by _build/apply_redesign.mjs) */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none;}
+.skip-link:focus{top:12px;}

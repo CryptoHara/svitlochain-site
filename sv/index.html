@@ -20,8 +20,8 @@
 <link rel="alternate" hreflang="ko" href="https://www.svitlochain.com/ko/">
 <link rel="alternate" hreflang="zh" href="https://www.svitlochain.com/zh/">
 <link rel="alternate" hreflang="x-default" href="https://www.svitlochain.com/en/">
-<link rel="stylesheet" href="/assets/platform.css">
-<link rel="stylesheet" href="/assets/auth-modal.css">
+<link rel="stylesheet" href="/assets/platform.css?v=corona1">
+<link rel="stylesheet" href="/assets/auth-modal.css?v=corona1">
 <script>
 try {
   // Cross-app continuity: app.svitlochain.com links back here with
@@ -35,11 +35,22 @@ try {
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 } catch (e) {}
 </script>
+<link rel="icon" type="image/png" href="/assets/images/logo-mark.png">
+<meta name="theme-color" content="#0D0B08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svitlo Chain">
+<meta property="og:title" content="Svitlo Chain — Decentraliserad GPU-cloud">
+<meta property="og:description" content="En decentraliserad GPU-marknadsplats för AI — hyr ut lediga GPU:er eller sätt upp din egen hårdvara, säkrad av blockchain.">
+<meta property="og:url" content="https://www.svitlochain.com/sv/">
+<meta property="og:image" content="https://www.svitlochain.com/assets/images/hero-cosmic-bg.jpg">
+<meta property="og:locale" content="sv">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav glass">
-  <a href="/sv/" class="brand"><img class="logo" src="/assets/images/logo.jpg" alt="Svitlo Chain">Svitlo<b>Chain</b></a>
+  <a href="/sv/" class="brand"><img class="logo" src="/assets/images/logo-mark.png" alt="" width="34" height="34">Svitlo<b>Chain</b></a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('nav-links').classList.toggle('open');this.setAttribute('aria-expanded', document.getElementById('nav-links').classList.contains('open'))">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
@@ -52,21 +63,16 @@ try {
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onclick="window.__toggleTheme()"><span class="theme-icon-light">☀️</span><span class="theme-icon-dark">🌙</span></button>
   </div>
 </nav>
+<main id="main">
 
 <section class="hero hero-cosmic">
-  <div class="hero-spheres" aria-hidden="true">
-    <span class="hero-sphere s1"></span>
-    <span class="hero-sphere s2"></span>
-    <span class="hero-sphere s3"></span>
-    <span class="hero-sphere s4"></span>
-  </div>
   <div class="wrap hero-copy">
     <div class="eyebrow">Layer-1-blockchain</div>
     <h1>Svitlo Chain: decentraliserad GPU-cloud</h1>
     <p class="lede">Bryt dig fri från molnjättarnas monopolmakt. Hyr lediga GPU:er eller sätt upp din egen hårdvara och tjäna äkta inkomst — driven av AI, säkrad av blockchain.</p>
     <div class="cta-row">
       <a href="/sv/platform/" class="btn btn-primary">Bli leverantör</a>
-      <a href="/sv/platform/" class="btn btn-glass glass-sm">Kom igång med utveckling</a>
+      <a href="/sv/#developers" class="btn btn-glass glass-sm">Kom igång med utveckling</a>
     </div>
   </div>
 </section>
@@ -280,10 +286,10 @@ svitlo-node start</div>
     <div class="card"><h3>Kontrollpanel för farmer</h3><p style="margin-top:8px">Hantera hela din farm från ett gränssnitt. Följ intäkter, jobbstatus och upptid över alla noder.</p></div></div>
 
     <div class="grid grid-2" style="align-items:start">
-      <div class="card" style="background:var(--brown);color:#fff;border:none">
-        <h3 style="color:#fff">Varför Miner Mode?</h3>
-        <div style="color:rgba(255,255,255,.88);margin-top:8px"><p>Lönsamheten inom mining är instabil. GPU-uthyrning på Svitlo Chain ger en stabil och förutsägbar inkomstbas — särskilt under björnmarknader eller när nätverkets svårighetsgrad ökar.</p><p>Miner Mode stöder en batchkö för uppgifter, så att din gård aldrig står still. När efterfrågan på AI sjunker kan du växla tillbaka till mining med ett enda kommando. Det är just flexibiliteten att tjäna pengar under alla marknadsförhållanden som skiljer Svitlo Chain åt.</p></div>
-        <a href="#faq" class="btn btn-glass glass-sm" style="margin-top:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)">Läs mer om Miner Mode</a>
+      <div class="card card-feature">
+        <h3>Varför Miner Mode?</h3>
+        <div style="margin-top:8px"><p>Lönsamheten inom mining är instabil. GPU-uthyrning på Svitlo Chain ger en stabil och förutsägbar inkomstbas — särskilt under björnmarknader eller när nätverkets svårighetsgrad ökar.</p><p>Miner Mode stöder en batchkö för uppgifter, så att din gård aldrig står still. När efterfrågan på AI sjunker kan du växla tillbaka till mining med ett enda kommando. Det är just flexibiliteten att tjäna pengar under alla marknadsförhållanden som skiljer Svitlo Chain åt.</p></div>
+        <a href="#faq" class="btn btn-glass glass-sm" style="margin-top:14px">Läs mer om Miner Mode</a>
       </div>
       <div class="card">
         <h3 style="margin-bottom:14px">Hur det fungerar</h3>
@@ -544,7 +550,7 @@ svitlo-node start</div>
     <p class="lede center">Oavsett om du vill tjäna pengar på din lediga datorkraft eller söker billig, skalbar AI-beräkning, erbjuder Svitlo Chain den perfekta lösningen. Börja bygga din framtid eller monetisera din befintliga maskinvara på några minuter.</p>
     <div class="cta-row" style="justify-content:center">
       <a href="/sv/platform/" class="btn btn-primary">Bli Leverantör</a>
-      <a href="/sv/platform/" class="btn btn-glass glass-sm">Börja Bygga</a>
+      <a href="/sv/#developers" class="btn btn-glass glass-sm">Börja Bygga</a>
     </div>
   </div>
 </section>
@@ -588,6 +594,7 @@ svitlo-node start</div>
   </div>
 </section>
 
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <div>
@@ -622,5 +629,6 @@ window.__toggleTheme = function() {
 try { localStorage.setItem('svitlo-lang', 'sv'); } catch (e) {}
 </script>
 <script src="/assets/auth-modal.js" defer></script>
+<script src="/assets/site.js?v=corona1" defer></script>
 </body>
 </html>

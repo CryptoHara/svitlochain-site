@@ -42,7 +42,7 @@
 .auth-field input:focus{outline:none;border-color:var(--gold);}
 
 .auth-submit{
-  width:100%;padding:12px;border-radius:10px;border:none;background:var(--brown);color:#fff;
+  width:100%;padding:12px;border-radius:10px;border:none;background:var(--brown);color:var(--on-primary,#fff);
   font-size:14.5px;font-weight:700;cursor:pointer;margin-top:6px;transition:background .15s,opacity .15s;
   font-family:var(--sans);
 }

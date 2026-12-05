@@ -20,18 +20,29 @@
 <link rel="alternate" hreflang="ko" href="https://www.svitlochain.com/ko/documentation/">
 <link rel="alternate" hreflang="zh" href="https://www.svitlochain.com/zh/documentation/">
 <link rel="alternate" hreflang="x-default" href="https://www.svitlochain.com/en/documentation/">
-<link rel="stylesheet" href="/assets/platform.css">
+<link rel="stylesheet" href="/assets/platform.css?v=corona1">
 <script>
 try {
   var t = localStorage.getItem('svitlo-theme');
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 } catch (e) {}
 </script>
+<link rel="icon" type="image/png" href="/assets/images/logo-mark.png">
+<meta name="theme-color" content="#0D0B08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svitlo Chain">
+<meta property="og:title" content="Dokumentaatio — Svitlo Chain">
+<meta property="og:description" content="Svitlo Chainin dokumentaatio: white paper, alusta, lompakko ja SVIT-älysopimuskieli.">
+<meta property="og:url" content="https://www.svitlochain.com/fi/documentation/">
+<meta property="og:image" content="https://www.svitlochain.com/assets/images/hero-cosmic-bg.jpg">
+<meta property="og:locale" content="fi">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav glass">
-  <a href="/fi/" class="brand"><img class="logo" src="/assets/images/logo.jpg" alt="Svitlo Chain">Svitlo<b>Chain</b></a>
+  <a href="/fi/" class="brand"><img class="logo" src="/assets/images/logo-mark.png" alt="" width="34" height="34">Svitlo<b>Chain</b></a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('nav-links').classList.toggle('open');this.setAttribute('aria-expanded', document.getElementById('nav-links').classList.contains('open'))">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
@@ -43,6 +54,7 @@ try {
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onclick="window.__toggleTheme()"><span class="theme-icon-light">☀️</span><span class="theme-icon-dark">🌙</span></button>
   </div>
 </nav>
+<main id="main">
 
 <div class="hero">
   <div class="eyebrow">Svitlo Chainin dokumentaatio</div>
@@ -89,6 +101,7 @@ try {
   </div>
 </div>
 
+</main>
 <footer class="site-footer">
   <span>© 2026 Svitlo Chain.</span>
   <span><a href="/">Home</a> · <a href="/fi/platform/">Alusta</a> · <a href="/fi/wallet/">Lompakko</a></span>
@@ -114,5 +127,6 @@ window.__toggleTheme = function() {
 };
 try { localStorage.setItem('svitlo-lang', 'fi'); } catch (e) {}
 </script>
+<script src="/assets/site.js?v=corona1" defer></script>
 </body>
 </html>
