@@ -13,8 +13,9 @@
 #   3. Stops the old provider, installs everything into %USERPROFILE%\.svitlo\bin
 #      (old files kept in bin\backup-<time>), renames every other copy of
 #      svitlo-provider.exe so an old build cannot be started by mistake.
-#   4. Registers the SvitloProvider Scheduled Task (start at logon, restart on
-#      exit) -- this is what lets the provider update itself from now on.
+#   4. Sets up a restarting launcher + a Startup-folder entry (start at logon,
+#      restart on exit, no Administrator needed) -- this is what lets the
+#      provider update itself from now on.
 #   5. Starts it and waits for "Registered as provider".
 # If anything is missing or wrong it stops before changing anything it cannot undo.
 
@@ -126,6 +127,9 @@ try {
     # --- 4. Stop the old provider ---
     Step "4/7 Stopping the old provider"
     Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+    Get-CimInstance Win32_Process -Filter "Name='cmd.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -like '*run-provider.cmd*' } |
+        ForEach-Object { Invoke-CimMethod -InputObject $_ -MethodName Terminate | Out-Null }
     Get-Process svitlo-provider -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 3
     if (Get-Process svitlo-provider -ErrorAction SilentlyContinue) { Die "svitlo-provider is still running -- close its window and run again." }
@@ -152,32 +156,40 @@ try {
         Where-Object { $_.DirectoryName -ne $BinDir -and $_.FullName -notmatch '\\backup-' } |
         ForEach-Object { Rename-Item $_.FullName "svitlo-provider.exe.old-$Stamp"; Ok "old copy retired: $($_.FullName)" }
 
-    # --- 6. Launcher + Scheduled Task (same as the installer's) ---
-    Step "6/7 Registering auto-start"
+    # --- 6. Launcher + auto-start (no Administrator needed) ---
+    # The launcher loops: whenever the provider exits (including a self-update,
+    # which on Windows stages svitlo-provider.exe.new and exits) it swaps in the
+    # staged build and starts it again a minute later. Auto-start at logon is a
+    # small .cmd in the user's Startup folder. (A Scheduled Task with an AtLogOn
+    # trigger needs Administrator -- "Access is denied" for a normal user.)
+    Step "6/7 Setting up auto-start"
     try { Add-MpPreference -ExclusionPath $InstallDir -ErrorAction Stop; Ok "Defender exclusion added" }
     catch { Warn "Defender exclusion not added (needs Administrator) -- only matters if you see 'os error 10013'." }
+    try { Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction Stop; Ok "old Scheduled Task removed" } catch { }
     $launcher = Join-Path $BinDir "run-provider.cmd"
     @"
 @echo off
+title Svitlo Provider
+:loop
+tasklist /FI "IMAGENAME eq svitlo-provider.exe" 2>nul | find /I "svitlo-provider.exe" >nul && exit /b 0
 if exist "$BinDir\svitlo-provider.exe.new" (
     move /y "$BinDir\svitlo-provider.exe.new" "$BinDir\svitlo-provider.exe" >> "$LogDir\provider.log" 2>&1
 )
 "$BinDir\svitlo-provider.exe" start --node "$NodeUrl" --wallet "$binWallet" >> "$LogDir\provider.log" 2>&1
+echo %date% %time% provider exited, restarting in 60 s >> "$LogDir\provider.log"
+timeout /t 60 /nobreak >nul
+goto loop
 "@ | Out-File -FilePath $launcher -Encoding ascii
-    if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) { Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false }
-    $action   = New-ScheduledTaskAction -Execute $launcher -WorkingDirectory $BinDir
-    $trigger  = New-ScheduledTaskTrigger -AtLogOn
-    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-        -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit (New-TimeSpan -Seconds 0)
-    Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings `
-        -Description "Svitlo compute provider daemon (GPU marketplace)" | Out-Null
-    Ok "task '$TaskName' registered"
+    $startup = [Environment]::GetFolderPath("Startup")
+    "@echo off`r`nstart `"Svitlo Provider`" /min `"$launcher`"`r`n" |
+        Out-File -FilePath (Join-Path $startup "svitlo-provider.cmd") -Encoding ascii
+    Ok "auto-start at logon: $startup\svitlo-provider.cmd"
 
     # --- 7. Start and confirm ---
     Step "7/7 Starting"
     $log = Join-Path $LogDir "provider.log"
     $before = if (Test-Path $log) { (Get-Item $log).Length } else { 0 }
-    Start-ScheduledTask -TaskName $TaskName
+    Start-Process -FilePath $launcher -WorkingDirectory $BinDir -WindowStyle Minimized
     $new = ""; $registered = $false
     for ($i = 0; $i -lt 12 -and -not $registered; $i++) {
         Start-Sleep -Seconds 5
@@ -192,7 +204,8 @@ if exist "$BinDir\svitlo-provider.exe.new" (
     ($new -split "`n") | Select-Object -Last 12 | ForEach-Object { Write-Host "   $_" }
     if (-not $registered) { Die "The provider did not register within 60 s (log above)." }
     Write-Host ""
-    Ok "DONE. The provider runs in the background and updates itself from now on. You can close this window."
+    Ok "DONE. The provider runs in the minimized 'Svitlo Provider' window and updates itself from now on."
+    Write-Host "   Do not close that window (closing it stops the provider). This PowerShell window can be closed."
     Write-Host "   Log: Get-Content -Wait `"$log`""
 }
 catch {
