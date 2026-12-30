@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월렛 — Svitlo Chain</title>
+<meta name="description" content="Svitlo Wallet — SVIT, BTC, ETH 등 10개 이상의 블록체인을 지원하는 비수탁형 월렛. 지금 바로 브라우저에서 사용하거나 Android/iOS 앱을 설치하세요.">
+<link rel="canonical" href="https://www.svitlochain.com/ko/wallet/">
+<link rel="alternate" hreflang="en" href="https://www.svitlochain.com/en/wallet/">
+<link rel="alternate" hreflang="uk" href="https://www.svitlochain.com/uk/wallet/">
+<link rel="alternate" hreflang="sv" href="https://www.svitlochain.com/sv/wallet/">
+<link rel="alternate" hreflang="no" href="https://www.svitlochain.com/no/wallet/">
+<link rel="alternate" hreflang="it" href="https://www.svitlochain.com/it/wallet/">
+<link rel="alternate" hreflang="es" href="https://www.svitlochain.com/es/wallet/">
+<link rel="alternate" hreflang="fr" href="https://www.svitlochain.com/fr/wallet/">
+<link rel="alternate" hreflang="de" href="https://www.svitlochain.com/de/wallet/">
+<link rel="alternate" hreflang="fi" href="https://www.svitlochain.com/fi/wallet/">
+<link rel="alternate" hreflang="pt" href="https://www.svitlochain.com/pt/wallet/">
+<link rel="alternate" hreflang="ja" href="https://www.svitlochain.com/ja/wallet/">
+<link rel="alternate" hreflang="ko" href="https://www.svitlochain.com/ko/wallet/">
+<link rel="alternate" hreflang="zh" href="https://www.svitlochain.com/zh/wallet/">
+<link rel="alternate" hreflang="x-default" href="https://www.svitlochain.com/en/wallet/">
+<link rel="stylesheet" href="/assets/platform.css?v=corona1">
+<script>
+try {
+  var t = localStorage.getItem('svitlo-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script>
+<link rel="icon" type="image/png" href="/assets/images/logo-mark.png">
+<meta name="theme-color" content="#0D0B08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svitlo Chain">
+<meta property="og:title" content="월렛 — Svitlo Chain">
+<meta property="og:description" content="Svitlo Wallet — SVIT, BTC, ETH 등 10개 이상의 블록체인을 지원하는 비수탁형 월렛. 지금 바로 브라우저에서 사용하거나 Android/iOS 앱을 설치하세요.">
+<meta property="og:url" content="https://www.svitlochain.com/ko/wallet/">
+<meta property="og:image" content="https://www.svitlochain.com/assets/images/hero-cosmic-bg.jpg">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav glass">
+  <a href="/ko/" class="brand"><img class="logo" src="/assets/images/logo-mark.png" alt="" width="34" height="34">Svitlo<b>Chain</b></a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('nav-links').classList.toggle('open');this.setAttribute('aria-expanded', document.getElementById('nav-links').classList.contains('open'))">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="links" id="nav-links">
+    <a href="/ko/wallet/" class="current">지갑</a><a href="/ko/platform/">플랫폼</a><a href="/ko/documentation/">문서</a><div class="lang-switch" id="lang-switch">
+      <button type="button" onclick="document.getElementById('lang-switch').classList.toggle('open')">🇰🇷 KO <span aria-hidden="true">▾</span></button>
+      <ul><li><a href="/en/wallet/" class="">🇬🇧 English</a></li><li><a href="/uk/wallet/" class="">🇺🇦 Українська</a></li><li><a href="/sv/wallet/" class="">🇸🇪 Svenska</a></li><li><a href="/no/wallet/" class="">🇳🇴 Norsk</a></li><li><a href="/it/wallet/" class="">🇮🇹 Italiano</a></li><li><a href="/es/wallet/" class="">🇪🇸 Español</a></li><li><a href="/fr/wallet/" class="">🇫🇷 Français</a></li><li><a href="/de/wallet/" class="">🇩🇪 Deutsch</a></li><li><a href="/fi/wallet/" class="">🇫🇮 Suomi</a></li><li><a href="/pt/wallet/" class="">🇵🇹 Português</a></li><li><a href="/ja/wallet/" class="">🇯🇵 日本語</a></li><li><a href="/ko/wallet/" class="current">🇰🇷 한국어</a></li><li><a href="/zh/wallet/" class="">🇨🇳 中文</a></li></ul>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onclick="window.__toggleTheme()"><span class="theme-icon-light">☀️</span><span class="theme-icon-dark">🌙</span></button>
+  </div>
+</nav>
+<main id="main">
+
+<div class="hero">
+  <div class="eyebrow">Svitlo Wallet</div>
+  <h1>비수탁형 멀티체인 월렛</h1>
+  <p class="lede">SVIT을 BTC, ETH, USDT, SOL, XRP 등과 함께 보관, 전송, 수신하세요 — 모두 하나의 월렛에서. 개인 키는 사용자의 기기에서 생성 및 암호화되며, 저희는 이를 절대 보거나 저장하지 않으며 대신 복구해 드릴 수도 없습니다.</p>
+  <div class="cta-row">
+    <a href="/app/" class="btn btn-primary">웹 월렛 열기 →</a>
+    <a href="https://play.google.com/store/apps/details?id=com.svitlochain.wallet" class="btn btn-glass" rel="noopener">Android — Google Play</a>
+    <a href="https://testflight.apple.com/join/BrCquhAS" class="btn btn-glass">iOS — TestFlight 베타 참여</a>
+  </div>
+  <p class="lede" style="margin-top:12px;font-size:.85em;opacity:.75;">웹 월렛은 브라우저에서 완전히 동작하며 설치가 필요 없습니다. Android에서는 Google Play에서 설치할 수 있습니다. iOS에서는 무료 TestFlight 앱이 필요합니다.</p>
+  <div class="cta-row">
+    <a href="/privacy/" class="btn btn-glass">개인정보 처리방침 읽기 →</a>
+  </div>
+</div>
+
+<div class="grid-3" style="padding-bottom:0">
+  <div class="card">
+    <h3>웹 월렛</h3>
+    <ol class="plain">
+      <li>최신 브라우저(데스크톱 또는 모바일)에서 <a href="/app/">svitlochain.com/app</a>을 엽니다.</li>
+      <li><strong>새로 만들기</strong> 또는 <strong>구문으로 복원</strong>을 선택하고 비밀번호를 설정합니다.</li>
+      <li>복구 구문을 저장하세요 — 한 번만 표시되며 어디에도 저장되지 않습니다.</li>
+    </ol>
+    <p style="font-size:.85em;color:var(--txm);margin-top:8px">선택 사항: 브라우저 메뉴에서 앱 아이콘으로 "설치"하면 한 번의 탭으로 접근할 수 있습니다 — 앱 스토어가 필요 없습니다.</p>
+  </div>
+  <div class="card">
+    <h3>Android</h3>
+    <ol class="plain">
+      <li><a href="https://play.google.com/store/apps/details?id=com.svitlochain.wallet" rel="noopener">Google Play</a>에서 Svitlo Wallet을 설치합니다.</li>
+      <li>Svitlo Wallet을 실행하고 월렛을 생성하거나 복원합니다.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>iOS (TestFlight 베타)</h3>
+    <ol class="plain">
+      <li>아직 없다면 App Store에서 <strong>TestFlight</strong>를 설치합니다.</li>
+      <li>위의 <strong>TestFlight 베타 참여</strong>를 눌러 초대를 수락합니다.</li>
+      <li>TestFlight를 통해 Svitlo Wallet을 설치한 후, 월렛을 생성하거나 복원합니다.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="grid-3">
+  <div class="card">
+    <h3>비수탁형</h3>
+    <p>복구 구문과 개인 키는 절대 기기 밖으로 나가지 않습니다. 키스토어는 디스크에 기록되기 전에 기기에서 암호화됩니다 (AES-256-GCM).</p>
+  </div>
+  <div class="card">
+    <h3>멀티플랫폼</h3>
+    <p>브라우저, iOS, Android, macOS, Windows, Linux용으로 제작 — 모든 기기에서 동일한 월렛을 사용할 수 있습니다.</p>
+  </div>
+  <div class="card">
+    <h3>멀티체인</h3>
+    <p>SVIT을 전송, 수신 및 스테이킹하고, BTC, ETH, USDT, USDC, SOL, XRP, LTC, DOGE, ATOM, DOT, NEAR 등을 보유 및 이동할 수 있습니다 — Svitlo Chain 네트워크 또는 자체 운영 노드에 연결됩니다.</p>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <span>© 2026 Svitlo Chain. Svitlo Wallet은 있는 그대로 제공되는 비수탁형 소프트웨어입니다.</span>
+  <span><a href="/">Home</a> · <a href="/ko/platform/">플랫폼</a> · <a href="/ko/documentation/">문서</a></span>
+</footer>
+
+<script>
+document.addEventListener('click', function(e) {
+  const sw = document.getElementById('lang-switch');
+  if (sw && !sw.contains(e.target)) sw.classList.remove('open');
+  const nav = document.getElementById('nav-links');
+  const toggle = document.getElementById('nav-toggle');
+  if (nav && nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
+window.__toggleTheme = function() {
+  var cur = document.documentElement.getAttribute('data-theme');
+  var isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme:dark)').matches;
+  var next = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('svitlo-theme', next); } catch (e) {}
+};
+try { localStorage.setItem('svitlo-lang', 'ko'); } catch (e) {}
+</script>
+<script>
+// Carry the current site theme/language choice over to the wallet app
+// (same origin, but a different localStorage key namespace -- see
+// app/index.html's own bootstrap script for the receiving side).
+// Real bug found live: rewriting href once at page load missed anyone
+// who toggled the theme *after* the page loaded (e.g. right before
+// clicking through) -- the link kept whatever theme was active at load.
+// Computed just-in-time on click/keyboard-activate instead.
+(function() {
+  function updateHref(a) {
+    try {
+      var theme = localStorage.getItem('svitlo-theme') || '';
+      a.href = '/app/?lang=ko' + (theme ? '&theme=' + theme : '');
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href="/app/"]').forEach(function(a) {
+    updateHref(a);
+    a.addEventListener('pointerdown', function() { updateHref(a); });
+    a.addEventListener('keydown', function() { updateHref(a); });
+  });
+})();
+</script>
+<script src="/assets/site.js?v=corona1" defer></script>
+</body>
+</html>
