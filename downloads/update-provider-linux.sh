@@ -129,7 +129,7 @@ ok "stopped"
 step "5/7 Installing into $BIN_DIR"
 mkdir -p "$BIN_DIR" "$LOG_DIR" "$UNIT_DIR"
 BACKUP="$BIN_DIR/backup-$STAMP"; mkdir -p "$BACKUP"
-for n in svitlo-provider gpu_kernel_worker svitlo_train_worker.py provider-wallet.json; do
+for n in svitlo-provider gpu_kernel_worker provider-wallet.json; do
   [[ -e "$BIN_DIR/$n" ]] && cp -p "$BIN_DIR/$n" "$BACKUP/"
 done
 [[ -f "$UNIT_DIR/$SERVICE.service" ]] && cp -p "$UNIT_DIR/$SERVICE.service" "$BACKUP/"

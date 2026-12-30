@@ -136,7 +136,7 @@ try {
     New-Item -ItemType Directory -Force -Path $BinDir, $LogDir | Out-Null
     $backup = Join-Path $BinDir "backup-$Stamp"
     New-Item -ItemType Directory -Force -Path $backup | Out-Null
-    foreach ($n in "svitlo-provider.exe", "gpu_kernel_worker.exe", "svitlo_train_worker.py", "provider-wallet.json", "run-provider.cmd") {
+    foreach ($n in "svitlo-provider.exe", "gpu_kernel_worker.exe", "provider-wallet.json", "run-provider.cmd") {
         $p = Join-Path $BinDir $n
         if (Test-Path $p) { Copy-Item $p $backup -Force }
     }
