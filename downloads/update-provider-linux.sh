@@ -22,6 +22,7 @@ set -euo pipefail
 NODE_URL="https://rpc.svitlochain.com"
 GATE_URL="https://api.svitlochain.com/gated"
 SERVICE="svitlo-provider"
+PROC="svitlo-provider|sv-provider"   # sv-provider: name used by early installs
 INSTALL_DIR="$HOME/.svitlo"
 BIN_DIR="$INSTALL_DIR/bin"
 LOG_DIR="$INSTALL_DIR/logs"
@@ -55,9 +56,11 @@ ok "provider $PROV_SIZE bytes, $(grep -c . <<<"$KNOWN_KEYS") node key(s) known"
 
 # --- 2. Find the wallet (before stopping anything) ---
 step "2/7 Finding your provider wallet"
-CANDS=()
-for pid in $(pgrep -x svitlo-provider || true); do
+CANDS=(); HELPER_DIRS=()
+for pid in $(pgrep -x "$PROC" || true); do
   exe="$(readlink -f "/proc/$pid/exe" 2>/dev/null || true)"; echo "   running now: ${exe:-pid $pid}"
+  # Helper scripts (svitlo_*.py) are looked up beside the binary, then in cwd/scripts.
+  [[ -n "$exe" ]] && HELPER_DIRS+=("$(dirname "$exe")" "$(readlink -f "/proc/$pid/cwd" || true)/scripts")
   mapfile -d '' args < "/proc/$pid/cmdline" 2>/dev/null || continue
   for ((i = 0; i < ${#args[@]} - 1; i++)); do
     if [[ "${args[$i]}" == --wallet ]]; then
@@ -119,10 +122,10 @@ fetch gpu-worker-linux gpu_kernel_worker      0
 # --- 4. Stop the old provider ---
 step "4/7 Stopping the old provider"
 systemctl --user stop "$SERVICE" 2>/dev/null || true
-pkill -x svitlo-provider 2>/dev/null || true
-for _ in 1 2 3 4 5; do pgrep -x svitlo-provider >/dev/null || break; sleep 1; done
-pkill -9 -x svitlo-provider 2>/dev/null || true; sleep 1
-! pgrep -x svitlo-provider >/dev/null || die "svitlo-provider is still running -- stop it and run again."
+pkill -x "$PROC" 2>/dev/null || true
+for _ in 1 2 3 4 5; do pgrep -x "$PROC" >/dev/null || break; sleep 1; done
+pkill -9 -x "$PROC" 2>/dev/null || true; sleep 1
+! pgrep -x "$PROC" >/dev/null || die "the old provider is still running -- stop it and run again."
 ok "stopped"
 
 # --- 5. Install into ~/.svitlo/bin, retire other copies ---
@@ -139,10 +142,15 @@ install -m 755 "$TMP/gpu_kernel_worker" "$BIN_DIR/gpu_kernel_worker"
 BIN_WALLET="$BIN_DIR/provider-wallet.json"
 [[ "$WALLET" == "$(readlink -f "$BIN_WALLET" 2>/dev/null)" ]] || install -m 600 "$WALLET" "$BIN_WALLET"
 [[ "$(pubkey_of "$BIN_WALLET")" == "$WALLET_KEY" ]] || die "Wallet copy check failed."
+for d in "${HELPER_DIRS[@]}" "$HOME/.local/bin" "$INSTALL_DIR/scripts"; do
+  for f in "$d"/svitlo_*.py; do
+    [[ -f "$f" && ! -e "$BIN_DIR/${f##*/}" ]] && install -m 644 "$f" "$BIN_DIR/" && ok "kept helper: $f"
+  done
+done
 ok "installed (previous files in $BACKUP)"
 while IFS= read -r -d '' f; do
   mv "$f" "$f.old-$STAMP"; ok "old copy retired: $f"
-done < <(find "$HOME" -xdev -name svitlo-provider -type f -not -path "$BIN_DIR/*" -print0 2>/dev/null)
+done < <(find "$HOME" -xdev \( -name svitlo-provider -o -name sv-provider \) -type f -not -path "$BIN_DIR/*" -print0 2>/dev/null)
 
 # --- 6. systemd --user service ---
 # Restart=always: a Unix self-update relaunches the new build and exits 0;
